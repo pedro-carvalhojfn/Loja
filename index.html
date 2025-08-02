@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lojinha da Unidade</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="text-center mb-4" style="border: 3px dashed red; padding: 20px;">
+        <h1>Lojinha da Unidade</h1>
+    </div>
+    <table class="table align-middle" id="tabela-produtos">
+        <thead>
+            <tr>
+                <th>Imagem</th>
+                <th>Produto</th>
+                <th>Preço Unitário</th>
+                <th>Qtd</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr data-preco="7500">
+                <td><img src="img/Iphone16.jpg" alt="Produto 1" style="width: 100px;"></td>
+                <td>
+                    Iphone 16<br>
+                    <span class="text-danger">Código: 123908123</span><br>
+                    <span class="text-danger">Cor: Branco</span>
+                </td>
+                <td class="preco-unitario">R$ 7.500</td>
+                <td>
+                    <button class="btn btn-danger btn-sm btn-menos">-</button>
+                    <span class="mx-2 quantidade">1</span>
+                    <button class="btn btn-success btn-sm btn-mais">+</button>
+                </td>
+                <td class="total-produto">R$ 7.500</td>
+            </tr>
+            <tr data-preco="5600">
+                <td><img src="img/Mabook.jpg" alt="Produto 2" style="width: 100px;"></td>
+                <td>
+                    Macbook pro M4 <br>
+                    <span class="text-danger">Código: 123908123</span><br>
+                    <span class="text-danger">Cor: Marrom</span>
+                </td>
+                <td class="preco-unitario">R$ 5.600</td>
+                <td>
+                    <button class="btn btn-danger btn-sm btn-menos">-</button>
+                    <span class="mx-2 quantidade">3</span>
+                    <button class="btn btn-success btn-sm btn-mais">+</button>
+                </td>
+                <td class="total-produto">R$ 16.800</td>
+            </tr>
+            <tr data-preco="4000">
+                <td><img src="img/SmartTV.jpg" alt="Produto 3" style="width: 100px;"></td>
+                <td>
+                    SmartTV Samsung 50 4k<br>
+                    <span class="text-danger">Código: 123908123</span><br>
+                    <span class="text-danger">Cor: Preto</span>
+                </td>
+                <td class="preco-unitario">R$ 4.000</td>
+                <td>
+                    <button class="btn btn-danger btn-sm btn-menos">-</button>
+                    <span class="mx-2 quantidade">2</span>
+                    <button class="btn btn-success btn-sm btn-mais">+</button>
+                </td>
+                <td class="total-produto">R$ 8.000</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="bg-dark text-white p-3 mt-4 d-flex justify-content-end align-items-center" style="font-size: 1.2rem;">
+        <i class="bi bi-cart me-2"></i> Subtotal: <span class="ms-2 fw-bold" id="subtotal">R$ 7.000</span>
+    </div>
+</div>
+<script>
+function formatar(valor) {
+    return 'R$ ' + valor.toLocaleString('pt-BR');
+}
+
+function atualizarTotais() {
+    let subtotal = 0;
+    document.querySelectorAll('#tabela-produtos tbody tr').forEach(function(tr) {
+        const preco = Number(tr.getAttribute('data-preco'));
+        const qtd = Number(tr.querySelector('.quantidade').textContent);
+        const total = preco * qtd;
+        tr.querySelector('.total-produto').textContent = formatar(total);
+        subtotal += total;
+    });
+    document.getElementById('subtotal').textContent = formatar(subtotal);
+}
+
+// Atualiza totais ao carregar a página
+atualizarTotais();
+
+document.querySelectorAll('.btn-mais').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        const span = this.parentElement.querySelector('.quantidade');
+        let qtd = Number(span.textContent);
+        qtd++;
+        span.textContent = qtd;
+        atualizarTotais();
+    });
+});
+
+document.querySelectorAll('.btn-menos').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        const span = this.parentElement.querySelector('.quantidade');
+        let qtd = Number(span.textContent);
+        if (qtd > 0) {
+            qtd--;
+            span.textContent = qtd;
+            atualizarTotais();
+        }
+    });
+});
+</script>
+</body>
+</html>
